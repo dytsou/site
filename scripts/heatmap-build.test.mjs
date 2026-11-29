@@ -188,6 +188,11 @@ test('Pages deploy installs source dependencies before packaging JOSE-dependent 
   assert.ok(
     install < deploy.indexOf('uses: dytsou/cloudflare-subpath-deploy@')
   );
-  assert.ok(deploy.includes('node-version: 24'));
+  // setup-node reads the version from package.json engines.node.
+  assert.ok(deploy.includes('node-version-file: package.json'));
+  const pkg = JSON.parse(
+    await readFile(new URL('../package.json', import.meta.url), 'utf8')
+  );
+  assert.match(pkg.engines?.node ?? '', /^>=\s*24\b/);
   assert.ok(deploy.includes('uses: pnpm/action-setup@'));
 });
