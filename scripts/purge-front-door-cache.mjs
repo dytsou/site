@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 // Purge is belt-and-suspenders on top of HTML `no-store`: the edge already
 // revalidates page HTML every request. The one job left for purge is clearing
 // entries cached *before* no-store/redirect shipped (e.g. a stale 200 pinned
-// on bare /resume that the edge serves without ever invoking the Worker).
+// on a bare mount such as /resume that the edge serves without ever invoking
+// the Worker).
 //
 // Purge Everything is the only path-agnostic purge available on non-Enterprise
 // plans (purge by hostname/prefix/tag is Enterprise-only), and it reliably
