@@ -18,37 +18,59 @@ assert.equal(matchesPrefix('/about/', '/'), true);
 assert.equal(matchesPrefix('/cal/', '/cal/'), true);
 assert.equal(matchesPrefix('/cal', '/cal/'), true);
 assert.equal(matchesPrefix('/calendar/', '/cal/'), false);
-assert.equal(matchesPrefix('/resume/', '/resume/'), true);
 
-assert.equal(canonicalTrailingSlashRedirect('/cal', manifest), '/cal/');
-assert.equal(canonicalTrailingSlashRedirect('/resume', manifest), '/resume/');
-assert.equal(canonicalTrailingSlashRedirect('/cal/', manifest), null);
-assert.equal(canonicalTrailingSlashRedirect('/cal/foo', manifest), null);
-assert.equal(canonicalTrailingSlashRedirect('/about', manifest), null);
+// Subpath apps (/resume/, /cal/, /p/feature-toggle-workshop/) are served by
+// their own Workers on more specific Workers Routes (dy.tsou.me/resume/* ...),
+// so they never reach the front door. Exercise prefix stripping with a fixture
+// so the routing logic stays covered while the manifest only holds the site.
+const fixture = [
+  {
+    pathPrefix: '/app/',
+    backend: 'https://app.example.pages.dev',
+    stripPrefix: '/app',
+  },
+  {
+    pathPrefix: '/',
+    backend: 'https://site.example.pages.dev',
+    stripPrefix: '',
+  },
+];
 
-// Assert routing logic against whatever backend the manifest currently
-// points at, so the test survives backend cutovers (e.g. cal.tsou.me ->
-// dy-tsou-cal.pages.dev) without edits.
-const calRoute = matchRoute('/cal/asset/favicon.png', manifest);
-assert.equal(calRoute?.pathPrefix, '/cal/');
+assert.equal(canonicalTrailingSlashRedirect('/app', fixture), '/app/');
+assert.equal(canonicalTrailingSlashRedirect('/app/', fixture), null);
+assert.equal(canonicalTrailingSlashRedirect('/app/foo', fixture), null);
+assert.equal(canonicalTrailingSlashRedirect('/about', fixture), null);
+
+const appRoute = matchRoute('/app/asset/favicon.png', fixture);
+assert.equal(appRoute?.pathPrefix, '/app/');
 assert.equal(
-  buildTarget('https://dy.tsou.me/cal/asset/favicon.png', calRoute),
-  `${calRoute.backend}/asset/favicon.png`
+  buildTarget('https://dy.tsou.me/app/asset/favicon.png', appRoute),
+  'https://app.example.pages.dev/asset/favicon.png'
+);
+assert.equal(
+  buildTarget('https://dy.tsou.me/app/', appRoute),
+  'https://app.example.pages.dev/'
 );
 
-const resumeRoute = matchRoute('/resume/', manifest);
-assert.equal(resumeRoute?.pathPrefix, '/resume/');
-assert.equal(
-  buildTarget('https://dy.tsou.me/resume/', resumeRoute),
-  `${resumeRoute.backend}/`
-);
-
+// Assert against whatever backend the real manifest points at, so the test
+// survives backend cutovers without edits.
 const rootRoute = matchRoute('/about/', manifest);
 assert.equal(rootRoute?.pathPrefix, '/');
 assert.equal(
   buildTarget('https://dy.tsou.me/about/', rootRoute),
   `${rootRoute.backend}/about/`
 );
+for (const workerMount of [
+  '/resume/',
+  '/cal/',
+  '/p/feature-toggle-workshop/',
+]) {
+  assert.equal(
+    manifest.some((route) => route.pathPrefix === workerMount),
+    false,
+    `${workerMount} is served by its own Worker route; keep it out of the manifest`
+  );
+}
 
 // HTML must be marked non-cacheable at the edge so trailing-slash variants
 // (/cal vs /cal/) never serve independent stale entries; hashed assets stay
