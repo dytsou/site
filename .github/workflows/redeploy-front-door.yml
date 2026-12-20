@@ -25,6 +25,17 @@ jobs:
           ref: 1d47dbb638f9855ea97bdc302a1eafb0606a68ac # v1.0.0 (@v1)
           path: action-lib
 
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
+        with:
+          node-version-file: package.json
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Validate route manifest
         run: pnpm exec tsx scripts/verify/route-manifest.ts
 
