@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["@cloudflare/workers-types", "node"],
+    "strict": true,
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": [
+    "functions/**/*.ts",
+    "shared/**/*.ts",
+    "workers/front-door/src/**/*.ts",
+    "tests/heatmap/access/**/*.ts",
+    "tests/heatmap/ingestion/**/*.ts",
+    "tests/heatmap/report/**/*.ts",
+    "tests/heatmap/contract/**/*.ts",
+    "tests/workers/**/*.ts"
+  ]
+}

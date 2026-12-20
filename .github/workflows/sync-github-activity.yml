@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  GITHUB_ACTIVITY_DATABASE_NAME: site-recent-github-activity
+  GITHUB_ACTIVITY_KV_NAMESPACE: site-recent-github-activity
 
 concurrency:
   group: recent-github-activity-release
@@ -34,12 +34,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Apply D1 migrations
-        run: pnpm exec wrangler d1 migrations apply site-recent-github-activity --remote --config wrangler.toml
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Sync GitHub activity snapshot
         run: pnpm sync:github-activity

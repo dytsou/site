@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
 import type { ComponentType } from 'react';
 import type { Project } from '../../../types/projects';
 import './ProjectCard.css';
 import { ProjectCardHeader } from './ProjectCardHeader';
 import { ProjectDescription } from './ProjectDescription';
 import { ProjectTechnologies } from './ProjectTechnologies';
-import { HEATMAP_PROJECTS } from '../../../../shared/heatmap-contract.js';
 import { ProjectActions } from './ProjectActions';
+import { useProjectCard } from './useProjectCard';
+
+type CardState = ReturnType<typeof useProjectCard>;
 
 interface ProjectCardProps {
   project: Project;
@@ -20,6 +21,71 @@ interface ProjectCardProps {
   };
 }
 
+function heatmapStateOf(
+  slide: number,
+  descriptionOpen: boolean,
+  tagsOpen: boolean
+): string {
+  const description = descriptionOpen ? 'open' : 'closed';
+  const tags = tagsOpen ? 'open' : 'closed';
+  return `slide-${slide}.description-${description}.tags-${tags}`;
+}
+
+function heatmapStateFor(
+  card: CardState,
+  heatmapSlide?: number
+): string | undefined {
+  if (!card.heatmapKey || heatmapSlide === undefined) return undefined;
+  return heatmapStateOf(
+    heatmapSlide,
+    card.isDescriptionExpanded,
+    card.isTagsExpanded
+  );
+}
+
+/** Header, description and tags of one card (the left column). */
+function ProjectCardMain({
+  project,
+  card,
+  Icon,
+  iconClass,
+  heatmapTarget,
+}: Readonly<{
+  project: Project;
+  card: CardState;
+  Icon: ComponentType<{ className?: string }>;
+  iconClass: string;
+  heatmapTarget: (action: string) => string | undefined;
+}>) {
+  return (
+    <div className="project-card-main">
+      <div>
+        <ProjectCardHeader
+          Icon={Icon}
+          iconClass={iconClass}
+          title={project.title}
+        />
+        <ProjectDescription
+          heatmapTarget={heatmapTarget('description')}
+          description={project.description}
+          descriptionRef={card.descriptionRef}
+          isExpanded={card.isDescriptionExpanded}
+          shouldShowToggle={card.shouldShowToggle}
+          onToggle={card.toggleDescription}
+        />
+      </div>
+
+      <ProjectTechnologies
+        heatmapTarget={heatmapTarget('tags')}
+        technologies={project.technologies}
+        tags={project.tags}
+        isExpanded={card.isTagsExpanded}
+        onToggle={card.toggleTags}
+      />
+    </div>
+  );
+}
+
 export function ProjectCard({
   project,
   projectIndex,
@@ -28,78 +94,12 @@ export function ProjectCard({
   isMobile,
   getProjectIconAndColors,
 }: Readonly<ProjectCardProps>) {
-  const [expandedDescriptions, setExpandedDescriptions] = useState<Set<number>>(
-    new Set()
-  );
-  const [expandedTags, setExpandedTags] = useState<Set<number>>(new Set());
-  const [shouldShowToggle, setShouldShowToggle] = useState<boolean>(false);
-  const descriptionRef = useRef<HTMLParagraphElement | null>(null);
-
-  const toggleDescription = (projectIndex: number) => {
-    setExpandedDescriptions((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(projectIndex)) {
-        newSet.delete(projectIndex);
-      } else {
-        newSet.add(projectIndex);
-      }
-      return newSet;
-    });
-  };
-
-  const toggleTags = (projectIndex: number) => {
-    setExpandedTags((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(projectIndex)) {
-        newSet.delete(projectIndex);
-      } else {
-        newSet.add(projectIndex);
-      }
-      return newSet;
-    });
-  };
-
+  const card = useProjectCard(project, projectIndex);
   const { Icon, iconClass } = getProjectIconAndColors(project);
-
-  useEffect(() => {
-    const measureOverflowCollapsed = () => {
-      const element = descriptionRef.current;
-      if (!element) return;
-
-      const isExpanded = expandedDescriptions.has(projectIndex);
-
-      if (isExpanded) {
-        element.classList.add('project-description-collapsed');
-        const hasOverflow = element.scrollHeight > element.clientHeight;
-        element.classList.remove('project-description-collapsed');
-        setShouldShowToggle(hasOverflow);
-      } else {
-        const hasOverflow = element.scrollHeight > element.clientHeight;
-        setShouldShowToggle(hasOverflow);
-      }
-    };
-
-    measureOverflowCollapsed();
-    window.addEventListener('resize', measureOverflowCollapsed);
-    return () => {
-      window.removeEventListener('resize', measureOverflowCollapsed);
-    };
-  }, [project.description, projectIndex, expandedDescriptions]);
-
-  const isDescriptionExpanded = expandedDescriptions.has(projectIndex);
-  const isTagsExpanded = expandedTags.has(projectIndex);
-
-  const heatmapProject = HEATMAP_PROJECTS.find(
-    ({ sourceId }) => sourceId === project.id
-  );
-  const heatmapKey = heatmapProject?.key;
-
-  const descriptionState = isDescriptionExpanded ? 'open' : 'closed';
-  const tagsState = isTagsExpanded ? 'open' : 'closed';
-  const heatmapState =
-    heatmapKey && heatmapSlide !== undefined
-      ? `slide-${heatmapSlide}.description-${descriptionState}.tags-${tagsState}`
-      : undefined;
+  const { heatmapKey } = card;
+  const heatmapState = heatmapStateFor(card, heatmapSlide);
+  const heatmapTarget = (action: string) =>
+    heatmapKey ? `project.${heatmapKey}.${action}` : undefined;
 
   return (
     <div
@@ -107,40 +107,16 @@ export function ProjectCard({
       className={`project-card stroke-icon-host ${isMobile ? 'project-card-mobile' : ''} ${cardStyle}`}
     >
       <div className="project-card-content">
-        <div className="project-card-main">
-          <div>
-            <ProjectCardHeader
-              Icon={Icon}
-              iconClass={iconClass}
-              title={project.title}
-            />
-            <ProjectDescription
-              heatmapTarget={
-                heatmapKey ? `project.${heatmapKey}.description` : undefined
-              }
-              description={project.description}
-              descriptionRef={descriptionRef}
-              isExpanded={isDescriptionExpanded}
-              shouldShowToggle={shouldShowToggle}
-              onToggle={() => toggleDescription(projectIndex)}
-            />
-          </div>
-
-          <ProjectTechnologies
-            heatmapTarget={
-              heatmapKey ? `project.${heatmapKey}.tags` : undefined
-            }
-            technologies={project.technologies}
-            tags={project.tags}
-            isExpanded={isTagsExpanded}
-            onToggle={() => toggleTags(projectIndex)}
-          />
-        </div>
+        <ProjectCardMain
+          project={project}
+          card={card}
+          Icon={Icon}
+          iconClass={iconClass}
+          heatmapTarget={heatmapTarget}
+        />
 
         <ProjectActions
-          heatmapTarget={
-            heatmapKey ? `project.${heatmapKey}.github` : undefined
-          }
+          heatmapTarget={heatmapTarget('github')}
           githubUrl={project.github_url}
         />
       </div>

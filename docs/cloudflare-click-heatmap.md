@@ -20,7 +20,7 @@ Configuration and live verification are release work. Compiling Functions and lo
 
 `wrangler.toml` defines production `CLICK_EVENTS` → `site_click_events` and preview → `site_click_events_preview`, with matching `HEATMAP_DATASET`. Preview Origins default to `[]`, so collection fails closed until exact permitted HTTPS preview Origins are supplied. Do not use wildcards or infer permission from the request Host.
 
-Pages preview overrides repeat all non-inheritable bindings and vars. The existing `AI` and `GITHUB_ACTIVITY_DB` bindings remain explicitly configured. D1 continues serving the GitHub Activity snapshot pipeline; click events go to Analytics Engine. Review account billing/availability and verify a real binding write after deploying. See [Pages configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/).
+Pages preview overrides repeat all non-inheritable bindings and vars. The existing `AI` binding remains explicitly configured. The GitHub Activity snapshot lives in Workers KV outside the Pages bindings; click events go to Analytics Engine. Review account billing/availability and verify a real binding write after deploying. See [Pages configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/).
 
 ### Owner identity and read configuration
 
@@ -83,6 +83,6 @@ Use Pages Function request/error metrics and request status distributions for `/
 
 Consider a Cloudflare edge rate rule for POST `/api/click-events`, tuned to normal traffic and checked on every exposed host. Anonymous counts can include forged requests; do not turn this into visitor fingerprinting. Restrict read tokens, rotate them if exposed and retain generic errors for visitors.
 
-When controls, geometry or responsive grouping change, update `shared/heatmap-contract.js` and the corresponding DOM metadata together, then bump the page's authored layout revision. Preserve existing IDs for unchanged controls; new projects need explicit source IDs and stable keys. Current carousel has 13 projects: 1/2/3/4 cards produce 13/7/5/4 slides at the contract's 640/1024/1440 breakpoints. Do not reuse retired target IDs for another action.
+When controls, geometry or responsive grouping change, update `shared/heatmap-contract/` and the corresponding DOM metadata together, then bump the page's authored layout revision. Preserve existing IDs for unchanged controls; new projects need explicit source IDs and stable keys. Current carousel has 13 projects: 1/2/3/4 cards produce 13/7/5/4 slides at the contract's 640/1024/1440 breakpoints. Do not reuse retired target IDs for another action.
 
-To disable collection, remove permitted Origins for the affected environment; missing collection configuration returns unavailable. To roll back, redeploy the prior known-good Pages and front-door artifacts together and retain owner Access restrictions. Revoke the read token when retiring the report. Do not clear the unrelated D1 snapshot database.
+To disable collection, remove permitted Origins for the affected environment; missing collection configuration returns unavailable. To roll back, redeploy the prior known-good Pages and front-door artifacts together and retain owner Access restrictions. Revoke the read token when retiring the report. Do not clear the unrelated Workers KV snapshot namespace.

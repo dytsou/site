@@ -16,12 +16,6 @@ dataset = "site_click_events"
 [ai]
 binding = "AI"
 
-[[d1_databases]]
-binding = "GITHUB_ACTIVITY_DB"
-database_name = "site-recent-github-activity"
-database_id = "e70ce58d-6d10-4f92-bf2c-992d3705f609"
-migrations_dir = "migrations"
-
 # Pages non-inheritable keys must all be repeated when preview overrides them.
 # Add exact authorized preview Origins only after its Access/read setup is ready.
 [env.preview.vars]
@@ -34,9 +28,3 @@ dataset = "site_click_events_preview"
 
 [env.preview.ai]
 binding = "AI"
-
-[[env.preview.d1_databases]]
-binding = "GITHUB_ACTIVITY_DB"
-database_name = "site-recent-github-activity"
-database_id = "e70ce58d-6d10-4f92-bf2c-992d3705f609"
-migrations_dir = "migrations"

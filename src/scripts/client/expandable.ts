@@ -10,6 +10,26 @@ function collapsedClass(root: HTMLElement): string | undefined {
   return collapsed;
 }
 
+function syncIcons(root: HTMLElement, expanded: boolean): void {
+  root
+    .querySelector<SVGElement>('[data-expandable-icon="down"]')
+    ?.classList.toggle('hidden', expanded);
+  root
+    .querySelector<SVGElement>('[data-expandable-icon="up"]')
+    ?.classList.toggle('hidden', !expanded);
+}
+
+function syncToggle(root: HTMLElement, expanded: boolean): void {
+  const toggle = root.querySelector<HTMLButtonElement>(
+    '[data-expandable-toggle]'
+  );
+  if (!toggle) return;
+  toggle.setAttribute('aria-expanded', String(expanded));
+  const expandLabel = toggle.dataset.expandLabel ?? 'Expand section';
+  const collapseLabel = toggle.dataset.collapseLabel ?? 'Collapse section';
+  toggle.setAttribute('aria-label', expanded ? collapseLabel : expandLabel);
+}
+
 function setExpanded(root: HTMLElement, expanded: boolean): void {
   const collapsed = collapsedClass(root);
   if (!collapsed) return;
@@ -17,48 +37,35 @@ function setExpanded(root: HTMLElement, expanded: boolean): void {
   root.classList.toggle(collapsed, !expanded);
   if (root.dataset.heatmapState !== undefined)
     root.dataset.heatmapState = expanded ? 'expanded' : 'collapsed';
+  syncIcons(root, expanded);
+  syncToggle(root, expanded);
+}
 
-  const down = root.querySelector<SVGElement>('[data-expandable-icon="down"]');
-  const up = root.querySelector<SVGElement>('[data-expandable-icon="up"]');
-  down?.classList.toggle('hidden', expanded);
-  up?.classList.toggle('hidden', !expanded);
-
+function bindExpandable(root: HTMLElement, mq: MediaQueryList): void {
   const toggle = root.querySelector<HTMLButtonElement>(
     '[data-expandable-toggle]'
   );
-  toggle?.setAttribute('aria-expanded', String(expanded));
-  const expandLabel = toggle?.dataset.expandLabel ?? 'Expand section';
-  const collapseLabel = toggle?.dataset.collapseLabel ?? 'Collapse section';
-  toggle?.setAttribute('aria-label', expanded ? collapseLabel : expandLabel);
+  if (!toggle) return;
+
+  const onToggle = (event: Event) => {
+    event.preventDefault();
+    if (!mq.matches) return;
+    const collapsed = collapsedClass(root);
+    const isCollapsed = collapsed ? root.classList.contains(collapsed) : false;
+    setExpanded(root, isCollapsed);
+  };
+  const syncViewport = () => setExpanded(root, !mq.matches);
+
+  toggle.addEventListener('click', onToggle);
+  mq.addEventListener('change', syncViewport);
+  syncViewport();
 }
 
 function bindExpandableMobile(): void {
   const mq = globalThis.matchMedia(MOBILE_QUERY);
-
   document
     .querySelectorAll<HTMLElement>('[data-expandable-mobile]')
-    .forEach((root) => {
-      const toggle = root.querySelector<HTMLButtonElement>(
-        '[data-expandable-toggle]'
-      );
-      if (!toggle) return;
-
-      const onToggle = (event: Event) => {
-        event.preventDefault();
-        if (!mq.matches) return;
-        const collapsed = collapsedClass(root);
-        const isCollapsed = collapsed
-          ? root.classList.contains(collapsed)
-          : false;
-        setExpanded(root, isCollapsed);
-      };
-
-      const syncViewport = () => setExpanded(root, !mq.matches);
-
-      toggle.addEventListener('click', onToggle);
-      mq.addEventListener('change', syncViewport);
-      syncViewport();
-    });
+    .forEach((root) => bindExpandable(root, mq));
 }
 
 function initExpandableMobile(): void {

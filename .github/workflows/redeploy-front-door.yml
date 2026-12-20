@@ -26,10 +26,10 @@ jobs:
           path: action-lib
 
       - name: Validate route manifest
-        run: node scripts/verify-route-manifest.mjs
+        run: pnpm exec tsx scripts/verify/route-manifest.ts
 
       - name: Validate front-door routing
-        run: node scripts/verify-front-door-routing.mjs
+        run: pnpm exec tsx scripts/verify/front-door-routing.ts
 
       - name: Deploy front-door Worker
         run: node action-lib/lib/deploy-worker.mjs
@@ -38,14 +38,14 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Sync bare-mount zone redirects
-        run: node scripts/sync-bare-mount-redirects.mjs
+        run: pnpm exec tsx scripts/deploy/redirects/sync.ts
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           SITE_URL: https://dy.tsou.me
 
       - name: Purge front-door edge cache
-        run: node scripts/purge-front-door-cache.mjs
+        run: pnpm exec tsx scripts/deploy/cache/purge.ts
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}

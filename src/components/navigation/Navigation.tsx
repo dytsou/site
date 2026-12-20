@@ -1,54 +1,41 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { MobileMenuToggleButton } from './MobileMenuToggleButton';
 import { DesktopMenu } from './DesktopMenu';
 import { MobileMenu } from './MobileMenu';
+import { useBodyScrollLock, useNavScrollState } from './hooks';
 import './Navigation.css';
 
 interface NavigationProps {
   currentPath: string;
 }
 
+function NavBrand({ isOpen }: Readonly<{ isOpen: boolean }>) {
+  return (
+    <a
+      data-heatmap-target="nav.home"
+      data-heatmap-state={isOpen ? 'mobile-open' : 'default'}
+      href="/"
+      className="nav-brand"
+      aria-label="Home"
+    >
+      <span className="nav-brand-frame" aria-hidden="true">
+        <img
+          src="/assets/favicon.png"
+          width={28}
+          height={28}
+          className="nav-brand-icon"
+          alt=""
+        />
+      </span>
+    </a>
+  );
+}
+
 export function Navigation({ currentPath }: Readonly<NavigationProps>) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isHeadroomHidden, setIsHeadroomHidden] = useState(false);
-  const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    const reducedMotion = globalThis.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 50);
-
-      if (!reducedMotion && !isOpen) {
-        if (y < 10) {
-          setIsHeadroomHidden(false);
-        } else if (y > lastScrollY.current && y > 80) {
-          setIsHeadroomHidden(true);
-        } else if (y < lastScrollY.current) {
-          setIsHeadroomHidden(false);
-        }
-      } else {
-        setIsHeadroomHidden(false);
-      }
-
-      lastScrollY.current = y;
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
+  const { isScrolled, isHeadroomHidden } = useNavScrollState(isOpen);
+  useBodyScrollLock(isOpen);
 
   return (
     <nav
@@ -56,23 +43,7 @@ export function Navigation({ currentPath }: Readonly<NavigationProps>) {
     >
       <div className="nav-container">
         <div className="nav-content">
-          <a
-            data-heatmap-target="nav.home"
-            data-heatmap-state={isOpen ? 'mobile-open' : 'default'}
-            href="/"
-            className="nav-brand"
-            aria-label="Home"
-          >
-            <span className="nav-brand-frame" aria-hidden="true">
-              <img
-                src="/assets/favicon.png"
-                width={28}
-                height={28}
-                className="nav-brand-icon"
-                alt=""
-              />
-            </span>
-          </a>
+          <NavBrand isOpen={isOpen} />
 
           <DesktopMenu currentPath={currentPath} />
 
