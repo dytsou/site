@@ -69,13 +69,10 @@ export const REPORT_RANGES = Object.freeze(['7d', '30d', '90d']);
 export const REPORT_MODES = Object.freeze(['overview', 'page']);
 export const HEATMAP_THEMES = Object.freeze(['light', 'dark']);
 
-// Explicit mapping to existing project source IDs, independent of title/URL.
+// Explicit mapping to the featured project source IDs, in carousel order.
+// Must match the projects ProjectsSection renders (PROJECTS_CONTENTS filtered by `featured`).
+// The slide count and projectIndex grouping below are derived from this list.
 export const HEATMAP_PROJECTS = Object.freeze([
-  Object.freeze({
-    key: 'sodets',
-    sourceId: 'dytsou/sodets',
-    label: 'SODETS',
-  }),
   Object.freeze({
     key: 'sdc-core',
     sourceId: 'NYCU-SDC/core-system-backend',
@@ -103,44 +100,19 @@ export const HEATMAP_PROJECTS = Object.freeze([
     label: 'Wordcloud',
   }),
   Object.freeze({
-    key: 'caiender',
-    sourceId: 'MCHackathon2025/CAIender-frontend',
-    label: 'CAIender',
+    key: 'immerslides',
+    sourceId: 'dytsou/immerslides',
+    label: 'Immerslides',
   }),
   Object.freeze({
-    key: 'readme-stats',
-    sourceId: 'dytsou/github-readme-stats',
-    label: 'GitHub README Stats',
+    key: 'pattern',
+    sourceId: 'dytsou/pattern',
+    label: 'Pattern',
   }),
   Object.freeze({
-    key: 'shorten-url',
-    sourceId: 'dytsou/shorten-url',
-    label: 'Shorten URL',
-  }),
-  Object.freeze({
-    key: 'raycast-rsync',
-    sourceId: 'dytsou/raycast-rsync-extension',
-    label: 'Raycast Rsync Extension',
-  }),
-  Object.freeze({
-    key: 'claude-notify',
-    sourceId: 'dytsou/claude-code-notify',
-    label: 'Claude Code Notify',
-  }),
-  Object.freeze({
-    key: 'dungeon',
-    sourceId: 'dytsou/Dungeon',
-    label: 'Dungeon',
-  }),
-  Object.freeze({
-    key: 'resume-builder',
-    sourceId: 'dytsou/resume',
-    label: 'Resume Builder',
-  }),
-  Object.freeze({
-    key: 'intern-scheduler',
-    sourceId: 'dytsou/intern-corner-scheduler',
-    label: 'Intern Corner Scheduler',
+    key: 'fastapi-docs-pages',
+    sourceId: 'dytsou/fastAPI-docs-pages',
+    label: 'FastAPI Docs Pages',
   }),
 ]);
 

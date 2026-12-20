@@ -223,7 +223,7 @@ test('capture sends once before state changes, omits credentials, keeps navigati
 
 test('carousel and project state follows the actual rendered grouping and nearest state', () => {
   for (const [width, cards, slide] of [
-    [639, 1, 5],
+    [639, 1, 4],
     [640, 2, 2],
     [1024, 3, 1],
     [1440, 4, 1],
@@ -255,7 +255,7 @@ test('carousel and project state follows the actual rendered grouping and neares
 test('authored project source IDs and expanding footer/experience controls match the registry', () => {
   assert.deepEqual(
     HEATMAP_PROJECTS.map(({ sourceId }) => sourceId),
-    PROJECTS_CONTENTS.map(({ id }) => id)
+    PROJECTS_CONTENTS.filter(({ featured }) => featured).map(({ id }) => id)
   );
   for (const project of HEATMAP_PROJECTS) {
     for (const action of ['github', 'description', 'tags'])

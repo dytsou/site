@@ -6,7 +6,7 @@ import GitHubActivitySection from './GitHubActivitySection.astro';
 import { PROJECTS_CONTENTS } from '../contents/Projects.generated';
 import '../projects/carousel/ProjectCarousel.css';
 
-const projects = PROJECTS_CONTENTS;
+const projects = PROJECTS_CONTENTS.filter((project) => project.featured);
 ---
 
 <Section id="projects">
@@ -15,11 +15,9 @@ const projects = PROJECTS_CONTENTS;
     subtitle="A collection of my projects"
   />
 
-  {
-    projects.length > 0 && (
-      <ProjectCarousel client:visible projects={projects} />
-    )
-  }
+  {projects.length > 0 && (
+    <ProjectCarousel client:visible projects={projects} />
+  )}
 
   <GitHubActivitySection />
 </Section>

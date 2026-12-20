@@ -10,7 +10,6 @@ import {
   LayoutDashboard,
   CalendarDays,
   CircleDot,
-  Puzzle,
   Disc,
   Clock,
   Link2,
@@ -121,12 +120,6 @@ const iconConfigs: IconConfig[] = [
     bgClass: 'project-icon-bg-ballquest',
     iconClass: 'project-icon-ballquest',
     matchers: { title: ['ballquest'] },
-  },
-  {
-    Icon: Puzzle,
-    bgClass: 'project-icon-bg-dungeon',
-    iconClass: 'project-icon-dungeon',
-    matchers: { title: ['dungeon'] },
   },
   {
     Icon: Disc,
