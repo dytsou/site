@@ -34,12 +34,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Apply D1 migrations
-        run: pnpm exec wrangler d1 migrations apply site-recent-github-activity --remote --config wrangler.toml
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
       - name: Verify favicon generation
         run: pnpm test:favicons
 
@@ -128,7 +122,7 @@ jobs:
         run: |
           if [ ! -f dist/.well-known/oauth-authorization-server ]; then
             echo "dist/.well-known missing from artifact; regenerating"
-            node scripts/emit-agent-discovery.mjs
+            pnpm exec tsx scripts/emit/agent-discovery/index.ts
             cp -R public/.well-known dist/
             cp public/auth.md dist/
           fi
@@ -139,7 +133,7 @@ jobs:
             echo "::error::dist folder not found after download"
             exit 1
           fi
-          node scripts/verify-agent-discovery.mjs --local
+          pnpm exec tsx scripts/verify/agent-discovery/index.ts --local
           echo "✓ Build output verified"
           ls -la dist/.well-known/ | head -20
 
@@ -158,25 +152,25 @@ jobs:
           manifest-repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Sync bare-mount zone redirects
-        run: node scripts/sync-bare-mount-redirects.mjs
+        run: pnpm exec tsx scripts/deploy/redirects/sync.ts
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           SITE_URL: https://dy.tsou.me
 
       - name: Purge front-door edge cache
-        run: node scripts/purge-front-door-cache.mjs
+        run: pnpm exec tsx scripts/deploy/cache/purge.ts
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           SITE_URL: https://dy.tsou.me
 
       - name: Verify Markdown for Agents
-        run: node scripts/verify-markdown-negotiation.mjs
+        run: pnpm exec tsx scripts/verify/markdown-negotiation.ts
         env:
           SITE_URL: https://dy.tsou.me/
 
       - name: Verify agent discovery endpoints
-        run: node scripts/verify-agent-discovery.mjs
+        run: pnpm exec tsx scripts/verify/agent-discovery/index.ts
         env:
           SITE_URL: https://dy.tsou.me

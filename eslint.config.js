@@ -5,6 +5,10 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
+const MAX_FILE_LINES = 120;
+const MAX_FUNCTION_LINES = 40;
+const MAX_COMPLEXITY = 8;
+
 export default tseslint.config(
   {
     ignores: [
@@ -19,6 +23,7 @@ export default tseslint.config(
       '**/.pnpm-store/**',
       '**/.screenshots/**',
       '**/*.astro',
+      '**/*.generated.ts',
     ],
   },
   {
@@ -69,6 +74,20 @@ export default tseslint.config(
     },
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx,js,mjs}'],
+    rules: {
+      'max-lines': [
+        'error',
+        { max: MAX_FILE_LINES, skipBlankLines: true, skipComments: true },
+      ],
+      'max-lines-per-function': [
+        'error',
+        { max: MAX_FUNCTION_LINES, skipBlankLines: true, skipComments: true },
+      ],
+      complexity: ['error', MAX_COMPLEXITY],
     },
   }
 );

@@ -5,7 +5,7 @@ import { ExperienceMobile } from '../components/islands/ExperienceMobile';
 import Footer from '../components/footer/Footer.astro';
 import { SITE_URL, SITE_NAME } from '../data/site-routes';
 import '../styles/index.css';
-import { getHeatmapPage } from '../../shared/heatmap-contract.js';
+import { getHeatmapPage } from '../../shared/heatmap-contract';
 
 interface Props {
   title?: string;
@@ -78,7 +78,7 @@ const ogImage = 'https://dy.tsou.me/assets/profile.jpeg';
       <meta name="robots" content="noindex, nofollow, noarchive" />
     )}
     <script>
-      import { installPreviewNavigation } from '../components/insights/heatmap-preview.js';
+      import { installPreviewNavigation } from '../components/insights/preview';
       installPreviewNavigation(document, window);
     </script>
     <meta name="author" content="Dong-You Tsou" />

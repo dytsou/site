@@ -14,5 +14,13 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["scripts/**/*.mjs", "astro.config.mjs"]
+  "include": [
+    "scripts/**/*.ts",
+    "tests/scripts/**/*.ts",
+    "tests/config/**/*.ts",
+    "tests/verify/**/*.ts",
+    "tests/heatmap/theme/**/*.ts",
+    "astro.config.mjs",
+    "src/types/**/*.ts"
+  ]
 }

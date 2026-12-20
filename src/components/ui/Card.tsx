@@ -1,31 +1,36 @@
+import { cva, type VariantProps } from 'class-variance-authority';
+import type { ComponentProps } from 'react';
+import { cn } from '@/lib/utils';
 import './Button.css';
 
-interface CardProps {
-  children: React.ReactNode;
-  className?: string;
-  hover?: boolean;
-  padding?: 'sm' | 'md' | 'lg';
-}
+const cardVariants = cva('card-base', {
+  variants: {
+    hover: {
+      true: 'card-hover',
+      false: '',
+    },
+    padding: {
+      sm: 'card-padding-sm',
+      md: 'card-padding-md',
+      lg: 'card-padding-lg',
+    },
+  },
+  defaultVariants: {
+    hover: false,
+    padding: 'md',
+  },
+});
 
-export function Card({
-  children,
-  className = '',
-  hover = false,
-  padding = 'md',
-}: Readonly<CardProps>) {
-  const paddingClass = {
-    sm: 'card-padding-sm',
-    md: 'card-padding-md',
-    lg: 'card-padding-lg',
-  };
+interface CardProps
+  extends ComponentProps<'div'>, VariantProps<typeof cardVariants> {}
 
-  const hoverClass = hover ? 'card-hover' : '';
-
+/** shadcn Card with the project's surface, border, and padding scale. */
+export function Card({ className, hover, padding, ...props }: CardProps) {
   return (
     <div
-      className={`card-base ${paddingClass[padding]} ${hoverClass} ${className}`}
-    >
-      {children}
-    </div>
+      data-slot="card"
+      className={cn(cardVariants({ hover, padding }), className)}
+      {...props}
+    />
   );
 }

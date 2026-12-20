@@ -1,6 +1,7 @@
 ---
 import '../hero/Hero.css';
 import '../ui/Button.css';
+import { buttonVariants, iconButtonVariants } from '../ui/variants/button';
 ---
 
 <section id="hero" class="hero-section">
@@ -24,14 +25,14 @@ import '../ui/Button.css';
         <a
           data-heatmap-target="home.projects"
           href="/projects/"
-          class="btn-base btn-primary btn-lg"
+          class={buttonVariants({ variant: 'default', size: 'lg' })}
         >
           View My Work
         </a>
         <a
           data-heatmap-target="home.contact"
           href="/contact/"
-          class="btn-base btn-outline btn-lg"
+          class={buttonVariants({ variant: 'outline', size: 'lg' })}
         >
           Get In Touch
         </a>
@@ -40,7 +41,11 @@ import '../ui/Button.css';
           href="https://dy.tsou.me/resume"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-base btn-secondary btn-lg btn-with-icon"
+          class={buttonVariants({
+            variant: 'secondary',
+            size: 'lg',
+            withIcon: true,
+          })}
         >
           Resume
           <svg
@@ -68,7 +73,7 @@ import '../ui/Button.css';
           href="https://github.com/dytsou"
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn-base icon-btn-ghost icon-btn-lg"
+          class={iconButtonVariants({ variant: 'ghost', size: 'lg' })}
           aria-label="GitHub"
           data-heatmap-target="home.github"
         >
@@ -93,7 +98,7 @@ import '../ui/Button.css';
           href="https://www.linkedin.com/in/dytsou/"
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn-base icon-btn-primary icon-btn-lg"
+          class={iconButtonVariants({ variant: 'primary', size: 'lg' })}
           aria-label="LinkedIn"
           data-heatmap-target="home.linkedin"
         >
@@ -117,7 +122,7 @@ import '../ui/Button.css';
         </a>
         <a
           href="mailto:contact@dy.tsou.me"
-          class="icon-btn-base icon-btn-outline icon-btn-lg"
+          class={iconButtonVariants({ variant: 'outline', size: 'lg' })}
           aria-label="Email"
           data-heatmap-target="home.email"
         >
@@ -142,7 +147,7 @@ import '../ui/Button.css';
           href="https://t.me/dytsou"
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn-base icon-btn-secondary icon-btn-lg"
+          class={iconButtonVariants({ variant: 'secondary', size: 'lg' })}
           aria-label="Telegram"
           data-heatmap-target="home.telegram"
         >
@@ -167,7 +172,7 @@ import '../ui/Button.css';
           href="https://dy.tsou.me/cal"
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn-base icon-btn-outline icon-btn-lg"
+          class={iconButtonVariants({ variant: 'outline', size: 'lg' })}
           aria-label="Calendar"
           data-heatmap-target="home.calendar"
         >

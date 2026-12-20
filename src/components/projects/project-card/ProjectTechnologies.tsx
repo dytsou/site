@@ -1,4 +1,6 @@
-import { TechTag } from '../../ui/TechTag';
+import { Badge } from '../../ui/badge';
+import { technologyLayout, type TechnologyLayout } from './layout';
+import { ChipRow, ToggleButtons } from './toggles';
 
 interface ProjectTechnologiesProps {
   heatmapTarget?: string;
@@ -8,6 +10,81 @@ interface ProjectTechnologiesProps {
   onToggle: () => void;
 }
 
+const renderTech = (tech: string) => <Badge key={tech}>{tech}</Badge>;
+const renderTag = (tag: string) => (
+  <Badge key={tag} className="tech-tag-hashtag">{`#${tag}`}</Badge>
+);
+
+/** Toggle buttons for one row; the row shows them only when it owns the toggle. */
+function RowToggles({
+  owns,
+  showExpand,
+  showCollapse,
+  heatmapTarget,
+  hiddenCount,
+  isExpanded,
+  onToggle,
+}: Readonly<{
+  owns: boolean;
+  showExpand: boolean;
+  showCollapse: boolean;
+  heatmapTarget?: string;
+  hiddenCount: number;
+  isExpanded: boolean;
+  onToggle: () => void;
+}>) {
+  return (
+    <ToggleButtons
+      heatmapTarget={heatmapTarget}
+      hiddenCount={hiddenCount}
+      isExpanded={isExpanded}
+      onToggle={onToggle}
+      showExpand={owns && showExpand}
+      showCollapse={owns && showCollapse}
+    />
+  );
+}
+
+function TechnologyRows({
+  layout,
+  toggle,
+}: Readonly<{
+  layout: TechnologyLayout;
+  toggle: { heatmapTarget?: string; isExpanded: boolean; onToggle: () => void };
+}>) {
+  const shared = { ...toggle, hiddenCount: layout.hiddenCount };
+  return (
+    <>
+      <ChipRow
+        className="project-technologies-row"
+        items={layout.visibleTechnologies}
+        renderChip={renderTech}
+        buttons={
+          <RowToggles
+            owns={layout.techRowHasToggle}
+            showExpand={layout.showExpand}
+            showCollapse={layout.showCollapse}
+            {...shared}
+          />
+        }
+      />
+      <ChipRow
+        className="project-tags-row"
+        items={layout.visibleTags}
+        renderChip={renderTag}
+        buttons={
+          <RowToggles
+            owns={layout.tagsRowHasToggle}
+            showExpand={layout.showExpand}
+            showCollapse={layout.showCollapse}
+            {...shared}
+          />
+        }
+      />
+    </>
+  );
+}
+
 export function ProjectTechnologies({
   heatmapTarget,
   technologies = [],
@@ -15,94 +92,13 @@ export function ProjectTechnologies({
   isExpanded,
   onToggle,
 }: Readonly<ProjectTechnologiesProps>) {
-  const visibleTechnologies = isExpanded
-    ? technologies
-    : technologies.slice(0, 5);
-  const visibleTags = isExpanded ? tags : tags.slice(0, 5);
-
-  const hasMore = technologies.length > 5 || tags.length > 5;
-  const hiddenCount =
-    Math.max(0, technologies.length - 5) + Math.max(0, tags.length - 5);
-  const showToggle = hasMore;
-  const showExpand = showToggle && !isExpanded;
-  const showCollapse = showToggle && isExpanded;
-  const showToggleInTagsRow = visibleTags.length > 0;
-  const showToggleInTechRow =
-    !showToggleInTagsRow && visibleTechnologies.length > 0;
-
+  const layout = technologyLayout(technologies, tags, isExpanded);
   return (
     <div className="project-technologies">
-      {visibleTechnologies.length > 0 && (
-        <div className="project-technologies-row">
-          {visibleTechnologies.map((tech: string) => (
-            <TechTag key={tech} technology={tech} />
-          ))}
-          {showToggleInTechRow && showExpand && (
-            <button
-              type="button"
-              data-heatmap-target={heatmapTarget}
-              data-heatmap-preview-action="toggle"
-              onClick={onToggle}
-              className="project-tech-more-button"
-              aria-label={`Show ${hiddenCount} more technologies and tags`}
-              aria-expanded={isExpanded}
-            >
-              +{hiddenCount}
-            </button>
-          )}
-          {showToggleInTechRow && showCollapse && (
-            <button
-              type="button"
-              data-heatmap-target={heatmapTarget}
-              data-heatmap-preview-action="toggle"
-              onClick={onToggle}
-              className="project-tech-less-button"
-              aria-label="Collapse technologies and tags"
-              aria-expanded={isExpanded}
-            >
-              Show less
-            </button>
-          )}
-        </div>
-      )}
-
-      {visibleTags.length > 0 && (
-        <div className="project-tags-row">
-          {visibleTags.map((tag: string) => (
-            <TechTag
-              key={tag}
-              technology={`#${tag}`}
-              className="tech-tag-hashtag"
-            />
-          ))}
-          {showToggleInTagsRow && showExpand && (
-            <button
-              type="button"
-              data-heatmap-target={heatmapTarget}
-              data-heatmap-preview-action="toggle"
-              onClick={onToggle}
-              className="project-tech-more-button"
-              aria-label={`Show ${hiddenCount} more technologies and tags`}
-              aria-expanded={isExpanded}
-            >
-              +{hiddenCount}
-            </button>
-          )}
-          {showToggleInTagsRow && showCollapse && (
-            <button
-              type="button"
-              data-heatmap-target={heatmapTarget}
-              data-heatmap-preview-action="toggle"
-              onClick={onToggle}
-              className="project-tech-less-button"
-              aria-label="Collapse technologies and tags"
-              aria-expanded={isExpanded}
-            >
-              Show less
-            </button>
-          )}
-        </div>
-      )}
+      <TechnologyRows
+        layout={layout}
+        toggle={{ heatmapTarget, isExpanded, onToggle }}
+      />
     </div>
   );
 }

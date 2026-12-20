@@ -36,7 +36,20 @@ src/
 ├── styles/           # Global and animation CSS
 └── types/            # Shared TypeScript types
 
-scripts/              # Build-time emit and GitHub sync scripts
+functions/          # Cloudflare Pages Functions (click ingestion, insights API, access gate)
+shared/               # Heatmap contract shared by the browser, Functions, and tests
+workers/front-door/   # Edge Worker that routes subpath deployments
+
+scripts/              # TypeScript tooling, run with tsx
+├── sync/             # Pull projects, about stats, languages, and the MCP card from GitHub
+├── load/             # Materialize the GitHub Activity snapshot from Workers KV
+├── emit/             # Generate site routes and agent discovery documents
+├── verify/           # Build, route, deploy-contract, and endpoint verifiers
+├── deploy/           # Cache purge and bare-mount redirect sync (Cloudflare SDK)
+├── generate/         # Favicon generation
+└── lib/              # Shared GitHub, Cloudflare, and process helpers
+
+tests/                # node:test suites run with tsx (pnpm test:heatmap, test:favicons, ...)
 .github/workflows/    # CI, deploy, and scheduled content sync
 ```
 
@@ -82,7 +95,7 @@ pnpm format
 
 ### GitHub Content Sync
 
-Build and `pnpm sync` pull live project metadata, about stats, and language data from the GitHub API into generated TypeScript files. Recent GitHub Activity is different: `pnpm sync:github-activity` validates the current feed and stores its last-success snapshot in the Cloudflare D1 database named `site-recent-github-activity`. A configured `pnpm build` materializes that snapshot into the static data module before Astro builds; local and pull-request builds may use the checked-in activity data when D1 is not configured, while main and manual deployment builds require a valid snapshot.
+Build and `pnpm sync` pull live project metadata, about stats, and language data from the GitHub API into generated TypeScript files. Recent GitHub Activity is different: `pnpm sync:github-activity` validates the current feed and stores its last-success snapshot as base64-encoded JSON in the Workers KV namespace named `site-recent-github-activity` (set `GITHUB_ACTIVITY_KV_NAMESPACE` to override the name). A configured `pnpm build` materializes that snapshot into the static data module before Astro builds; local and pull-request builds may use the checked-in activity data when Cloudflare KV is not configured, while main and manual deployment builds require a valid snapshot.
 
 For local work without API access:
 
@@ -93,7 +106,7 @@ pnpm sync:about-languages:offline
 pnpm sync:github-activity:offline
 ```
 
-Set `GITHUB_TOKEN` for authenticated API requests (higher rate limits). The hourly `Sync GitHub Activity` workflow applies the D1 migration, stores a successful snapshot (or retains the previous valid snapshot when GitHub is unavailable), builds `dist` from that snapshot, and hands the artifact to the existing Pages deployment workflow. It does not create a data-only pull request. The scheduled job and main/manual deployment builds require `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; the token must have D1 access.
+Set `GITHUB_TOKEN` for authenticated API requests (higher rate limits). The hourly `Sync GitHub Activity` workflow stores a successful snapshot (or retains the previous valid snapshot when GitHub is unavailable), builds `dist` from that snapshot, and hands the artifact to the existing Pages deployment workflow. It does not create a data-only pull request. The scheduled job and main/manual deployment builds require `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; the token must have Workers KV Storage edit access to the namespace.
 
 ### Deploy
 

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { ComponentType } from 'react';
-import { prepStrokeIcons } from '../../../scripts/client/stroke-icon-prep';
+import { prepStrokeIcons } from '../../../scripts/client/stroke-icon/prep';
 
 interface ProjectCardHeaderProps {
   Icon: ComponentType<{ className?: string }>;
