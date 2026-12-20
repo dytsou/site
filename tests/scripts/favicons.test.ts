@@ -6,6 +6,8 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
+import { generateFavicons } from '../../scripts/generate/favicons/generate';
+import { parseSizes } from '../../scripts/generate/favicons/options';
 
 const execFileAsync = promisify(execFile);
 const repoRoot = path.resolve(import.meta.dirname, '../..');
@@ -59,7 +61,7 @@ async function assertPngDimensions(
 
 test('default generation matches the tracked favicon set and dimensions', async () => {
   await withTempOutput(async (outputDir) => {
-    await runGenerator('--output-dir', outputDir);
+    await generateFavicons({ outputDir });
     const [generatedFiles, trackedFiles] = await Promise.all([
       listPngs(outputDir),
       listPngs(trackedOutputDir),
@@ -80,7 +82,8 @@ test('default generation refreshes the primary favicon at its source size', asyn
 
 test('custom sizes are deduplicated', async () => {
   await withTempOutput(async (outputDir) => {
-    await runGenerator('--output-dir', outputDir, '--sizes', '24,24,96');
+    assert.deepEqual(parseSizes('24,24,96'), [24, 96]);
+    await generateFavicons({ outputDir, sizes: parseSizes('24,24,96') });
     assert.deepEqual(await listPngs(outputDir), [
       'favicon-24x24.png',
       'favicon-96x96.png',
@@ -88,7 +91,7 @@ test('custom sizes are deduplicated', async () => {
   });
 });
 
-test('--help succeeds and invalid sizes fail clearly', async () => {
+test('--help succeeds, invalid sizes fail clearly, and output paths are not accepted', async () => {
   const help = await runGenerator('--help');
   assert.match(help.stdout, /Usage: pnpm generate:favicons/);
 
@@ -97,6 +100,15 @@ test('--help succeeds and invalid sizes fail clearly', async () => {
     (error: { code?: number; stderr?: string }) => {
       assert.equal(error.code, 1);
       assert.match(error.stderr ?? '', /Invalid icon size: 0/);
+      return true;
+    }
+  );
+
+  await assert.rejects(
+    () => runGenerator('--output-dir', os.tmpdir()),
+    (error: { code?: number; stderr?: string }) => {
+      assert.equal(error.code, 1);
+      assert.match(error.stderr ?? '', /Unknown option/);
       return true;
     }
   );
