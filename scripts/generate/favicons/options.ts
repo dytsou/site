@@ -17,9 +17,8 @@ export const DEFAULT_SIZES = [
   PRIMARY_SIZE,
 ];
 
+/** The command line takes only sizes: paths are fixed, so no argument can point the generator elsewhere. */
 export interface FaviconOptions {
-  input: string;
-  outputDir: string;
   sizes: number[];
   help: boolean;
 }
@@ -39,15 +38,11 @@ export function parseFaviconArgs(args: string[]): FaviconOptions {
     args,
     strict: true,
     options: {
-      input: { type: 'string', short: 'i' },
-      'output-dir': { type: 'string', short: 'o' },
       sizes: { type: 'string', short: 's' },
       help: { type: 'boolean', short: 'h' },
     },
   });
   return {
-    input: values.input ?? DEFAULT_INPUT,
-    outputDir: values['output-dir'] ?? DEFAULT_OUTPUT_DIR,
     sizes:
       values.sizes === undefined ? DEFAULT_SIZES : parseSizes(values.sizes),
     help: values.help ?? false,

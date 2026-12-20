@@ -9,13 +9,12 @@ import {
 export function usage(): string {
   return `Usage: pnpm generate:favicons [options]
 
-Generate square PNG favicons from public/assets/favicon.svg.
+Generate square PNG favicons from ${DEFAULT_INPUT} into ${DEFAULT_OUTPUT_DIR}.
+Paths are fixed; only the sizes can be chosen.
 
 Options:
-  -i, --input <path>       SVG source (default: ${DEFAULT_INPUT})
-  -o, --output-dir <path>  Output directory (default: ${DEFAULT_OUTPUT_DIR})
-  -s, --sizes <list>       Comma-separated pixel sizes (default: ${DEFAULT_SIZES.join(',')})
-  -h, --help               Show this help
+  -s, --sizes <list>  Comma-separated pixel sizes (default: ${DEFAULT_SIZES.join(',')})
+  -h, --help          Show this help
 
 The default output also refreshes ${PRIMARY_OUTPUT} at ${PRIMARY_SIZE}x${PRIMARY_SIZE}.
 `;

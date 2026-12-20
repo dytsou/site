@@ -12,7 +12,7 @@ async function main(): Promise<void> {
       console.log(usage());
       return;
     }
-    await generateFavicons(options);
+    await generateFavicons({ sizes: options.sizes });
   } catch (error) {
     console.error(errorMessage(error));
     console.error(`\n${usage()}`);

@@ -93,17 +93,7 @@ jobs:
       - name: Install dependencies for Pages Functions
         run: pnpm install --frozen-lockfile
 
-      - name: Download build artifact from CI
-        if: github.event_name == 'workflow_run'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: dist
-          path: dist
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
-
-      - name: Build site from source (manual dispatch)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Build site from source
         run: pnpm build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -114,7 +104,7 @@ jobs:
       - name: Restore agent discovery in dist
         run: |
           if [ ! -f dist/.well-known/oauth-authorization-server ]; then
-            echo "dist/.well-known missing from artifact; regenerating"
+            echo "dist/.well-known missing; regenerating"
             pnpm exec tsx scripts/emit/agent-discovery/index.ts
             cp -R public/.well-known dist/
             cp public/auth.md dist/
