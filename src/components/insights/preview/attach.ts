@@ -14,8 +14,7 @@ function previewFrame(
   if (
     !getHeatmapPage(page) ||
     !doc ||
-    !win ||
-    win.location.origin !== globalThis.location.origin ||
+    win?.location.origin !== globalThis.location.origin ||
     win.location.pathname !== page ||
     !isPreviewLocation(win)
   )

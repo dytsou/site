@@ -18,7 +18,7 @@ export function Button({
   withIcon,
   asChild = false,
   ...props
-}: ButtonProps) {
+}: Readonly<ButtonProps>) {
   const Component = asChild ? Slot : 'button';
   return (
     <Component

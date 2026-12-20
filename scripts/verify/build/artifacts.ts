@@ -50,7 +50,7 @@ export async function assertRequiredArtifacts(): Promise<void> {
 }
 
 function titleOf(html: string, routePath: string): string {
-  const match = html.match(/<title>([^<]+)<\/title>/);
+  const match = /<title>([^<]+)<\/title>/.exec(html);
   if (!match?.[1]) throw new Error(`No <title> in ${routePath}`);
   return match[1];
 }

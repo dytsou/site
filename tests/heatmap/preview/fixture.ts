@@ -52,18 +52,19 @@ export function deferred<T = unknown>(): Deferred<T> {
 export function response(filters: object, total: number) {
   return {
     ok: true,
-    json: async () => ({
-      status: total ? 'ready' : 'empty',
-      filters,
-      total,
-      sampled: false,
-      pages: [],
-      targets: [],
-      cells: [],
-      days: [],
-      window: { start: '2026-10-01', end: '2026-10-04', days: 7 },
-      pageViews: { status: 'unavailable' },
-    }),
+    json: () =>
+      Promise.resolve({
+        status: total ? 'ready' : 'empty',
+        filters,
+        total,
+        sampled: false,
+        pages: [],
+        targets: [],
+        cells: [],
+        days: [],
+        window: { start: '2026-10-01', end: '2026-10-04', days: 7 },
+        pageViews: { status: 'unavailable' },
+      }),
   };
 }
 

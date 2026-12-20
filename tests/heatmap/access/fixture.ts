@@ -28,7 +28,7 @@ export const OWNER_JWK = {
   use: 'sig',
 };
 
-export async function token(
+export function token(
   overrides: Record<string, unknown> = {},
   key: typeof keys.privateKey = keys.privateKey
 ): Promise<string> {
@@ -71,9 +71,9 @@ export function noStore(response: Response): void {
 
 /** Serves the owner's JWKS for the issuer and nothing else; any other fetch fails the test. */
 export function mockJwks(t: TestContext): void {
-  t.mock.method(globalThis, 'fetch', (async (url: string | URL | Request) => {
+  t.mock.method(globalThis, 'fetch', ((url: string | URL | Request) => {
     assert.equal(String(url), `${ISSUER}/cdn-cgi/access/certs`);
-    return Response.json({ keys: [OWNER_JWK] });
+    return Promise.resolve(Response.json({ keys: [OWNER_JWK] }));
   }) as typeof fetch);
 }
 

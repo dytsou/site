@@ -1,31 +1,40 @@
 const PREVIEW_COUNT = 5;
 
-function previewOf(items: string[], isExpanded: boolean): string[] {
-  return isExpanded ? items : items.slice(0, PREVIEW_COUNT);
+/** A card showing its first chips, with a toggle when more exist. */
+export function collapsedLayout(technologies: string[], tags: string[]) {
+  const layout = sharedLayout(
+    technologies,
+    tags,
+    technologies.slice(0, PREVIEW_COUNT),
+    tags.slice(0, PREVIEW_COUNT)
+  );
+  return { ...layout, showExpand: layout.hasMore, showCollapse: false };
 }
 
-/** Visible chips and toggle placement. The tags row carries the toggle when it has tags. */
-export function technologyLayout(
+/** A card showing every chip, with a toggle back to the collapsed view. */
+export function expandedLayout(technologies: string[], tags: string[]) {
+  const layout = sharedLayout(technologies, tags, technologies, tags);
+  return { ...layout, showExpand: false, showCollapse: layout.hasMore };
+}
+
+/** Chip counts and toggle placement; the tags row carries the toggle when it has visible tags. */
+function sharedLayout(
   technologies: string[],
   tags: string[],
-  isExpanded: boolean
+  visibleTechnologies: string[],
+  visibleTags: string[]
 ) {
-  const visibleTechnologies = previewOf(technologies, isExpanded);
-  const visibleTags = previewOf(tags, isExpanded);
-  const hasMore =
-    technologies.length > PREVIEW_COUNT || tags.length > PREVIEW_COUNT;
   const tagsRowHasToggle = visibleTags.length > 0;
   return {
     visibleTechnologies,
     visibleTags,
+    hasMore: technologies.length > PREVIEW_COUNT || tags.length > PREVIEW_COUNT,
     hiddenCount:
       Math.max(0, technologies.length - PREVIEW_COUNT) +
       Math.max(0, tags.length - PREVIEW_COUNT),
-    showExpand: hasMore && !isExpanded,
-    showCollapse: hasMore && isExpanded,
     tagsRowHasToggle,
     techRowHasToggle: !tagsRowHasToggle && visibleTechnologies.length > 0,
   };
 }
 
-export type TechnologyLayout = ReturnType<typeof technologyLayout>;
+export type TechnologyLayout = ReturnType<typeof collapsedLayout>;

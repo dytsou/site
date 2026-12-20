@@ -91,8 +91,8 @@ function sqlKind(sql: string): keyof Rows {
 
 /** Answers each fixed query shape with the rows supplied for it. */
 export function fixture(rows: Rows): typeof fetch {
-  return (async (_url: string | URL | Request, init?: RequestInit) => {
+  return ((_url: string | URL | Request, init?: RequestInit) => {
     const data = rows[sqlKind(String(init?.body ?? ''))] ?? [];
-    return Response.json({ data, rows: data.length });
+    return Promise.resolve(Response.json({ data, rows: data.length }));
   }) as unknown as typeof fetch;
 }
