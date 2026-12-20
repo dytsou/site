@@ -2,7 +2,7 @@
   {
     "url": "https://github.com/dytsou/sodets",
     "title": "SODETS",
-    "featured": true,
+    "featured": false,
     "description": "Synthesises observability traces into executable error reproductions with LLMs (course project; QA).",
     "tags": ["observability", "llm", "qa", "testing"]
   },
@@ -41,15 +41,30 @@
     "featured": true
   },
   {
+    "url": "https://github.com/dytsou/immerslides",
+    "title": "Immerslides",
+    "featured": true
+  },
+  {
+    "url": "https://github.com/dytsou/pattern",
+    "title": "Pattern",
+    "featured": true
+  },
+  {
+    "url": "https://github.com/dytsou/fastAPI-docs-pages",
+    "title": "FastAPI Docs Pages",
+    "featured": true
+  },
+  {
     "url": "https://github.com/MCHackathon2025/CAIender-frontend",
     "title": "CAIender",
-    "featured": true,
+    "featured": false,
     "tags": ["ai", "helper", "hackathon"]
   },
   {
     "url": "https://github.com/dytsou/github-readme-stats",
     "title": "GitHub README Stats",
-    "featured": true
+    "featured": false
   },
   {
     "url": "https://github.com/dytsou/shorten-url",
@@ -60,17 +75,6 @@
     "url": "https://github.com/dytsou/raycast-rsync-extension",
     "title": "Raycast Rsync Extension",
     "featured": false
-  },
-  {
-    "url": "https://github.com/dytsou/claude-code-notify",
-    "title": "Claude Code Notify",
-    "featured": false
-  },
-  {
-    "url": "https://github.com/dytsou/Dungeon",
-    "title": "Dungeon",
-    "featured": false,
-    "tags": ["dungeons-and-dragons", "text-based", "game"]
   },
   {
     "url": "https://github.com/dytsou/resume",

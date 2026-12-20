@@ -173,7 +173,7 @@ test('project and carousel state agrees with the viewport grouping', () => {
     page: '/projects/',
     target: 'project.vaehor.github',
     layout: 'projects-v1',
-    state: 'slide-5.description-closed.tags-closed',
+    state: 'slide-4.description-closed.tags-closed',
   };
   assert.ok(validateHeatmapEvent(event, { now }));
   assert.ok(

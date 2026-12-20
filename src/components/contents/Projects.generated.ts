@@ -9,7 +9,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     technologies: ['Go', 'JavaScript', 'Python', 'Shell'],
     tags: ['observability', 'llm', 'qa', 'testing'],
     github_url: 'https://github.com/dytsou/sodets',
-    featured: true,
+    featured: false,
   },
   {
     id: 'NYCU-SDC/core-system-backend',
@@ -83,6 +83,51 @@ export const PROJECTS_CONTENTS: Project[] = [
     featured: true,
   },
   {
+    id: 'dytsou/immerslides',
+    title: 'Immerslides',
+    description:
+      'React presentations with immersive code and flow walkthroughs using AI agents',
+    technologies: ['TypeScript', 'CSS', 'JavaScript', 'HTML'],
+    tags: ['immersive', 'npm-package', 'react', 'slides'],
+    github_url: 'https://github.com/dytsou/immerslides',
+    featured: true,
+  },
+  {
+    id: 'dytsou/pattern',
+    title: 'Pattern',
+    description:
+      'Personal Access Token (PAT) auth for Cloudflare Workers: path × method allowlists, hierarchical issuance, and exact jti revocation.',
+    technologies: ['TypeScript', 'JavaScript'],
+    tags: [
+      'agent-skills',
+      'authorization',
+      'cloudflare-workers',
+      'delegation',
+      'hono',
+      'pat',
+      'personal-access-token',
+    ],
+    github_url: 'https://github.com/dytsou/pattern',
+    featured: true,
+  },
+  {
+    id: 'dytsou/fastAPI-docs-pages',
+    title: 'FastAPI Docs Pages',
+    description:
+      'Publish static OpenAPI Swagger / Redocly UI to GitHub Pages (main + PR previews)',
+    technologies: ['Shell'],
+    tags: [
+      'cicd',
+      'fastapi',
+      'github-actions',
+      'github-pages',
+      'redocly',
+      'swagger-api',
+    ],
+    github_url: 'https://github.com/dytsou/fastAPI-docs-pages',
+    featured: true,
+  },
+  {
     id: 'MCHackathon2025/CAIender-frontend',
     title: 'CAIender',
     description:
@@ -90,7 +135,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     technologies: ['JavaScript', 'CSS', 'HTML'],
     tags: ['ai', 'helper', 'hackathon'],
     github_url: 'https://github.com/MCHackathon2025/CAIender-frontend',
-    featured: true,
+    featured: false,
   },
   {
     id: 'dytsou/github-readme-stats',
@@ -106,7 +151,7 @@ export const PROJECTS_CONTENTS: Project[] = [
       'readme-profile-badge',
     ],
     github_url: 'https://github.com/dytsou/github-readme-stats',
-    featured: true,
+    featured: false,
   },
   {
     id: 'dytsou/shorten-url',
@@ -125,26 +170,6 @@ export const PROJECTS_CONTENTS: Project[] = [
     technologies: ['TypeScript', 'JavaScript'],
     tags: ['raycast-extension', 'rsync', 'transfer-files'],
     github_url: 'https://github.com/dytsou/raycast-rsync-extension',
-    featured: false,
-  },
-  {
-    id: 'dytsou/claude-code-notify',
-    title: 'Claude Code Notify',
-    description:
-      'Interactive approval notifications for Claude Code permission requests',
-    technologies: ['Python', 'Shell', 'Makefile'],
-    tags: ['claude-code', 'notification-service'],
-    github_url: 'https://github.com/dytsou/claude-code-notify',
-    featured: false,
-  },
-  {
-    id: 'dytsou/Dungeon',
-    title: 'Dungeon',
-    description:
-      'A text-based dungeon adventure game where players explore rooms, fight monsters, and manage resources to reach the boss room.',
-    technologies: ['C++', 'JavaScript', 'Makefile', 'HTML'],
-    tags: ['dungeons-and-dragons', 'text-based', 'game'],
-    github_url: 'https://github.com/dytsou/Dungeon',
     featured: false,
   },
   {

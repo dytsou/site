@@ -29,15 +29,6 @@
   @apply from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20;
 }
 
-/* Dungeon */
-.project-icon-dungeon {
-  @apply text-violet-600 dark:text-violet-400;
-}
-
-.project-icon-bg-dungeon {
-  @apply from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20;
-}
-
 /* Reversi */
 .project-icon-reversi {
   @apply text-zinc-700 dark:text-zinc-300;
