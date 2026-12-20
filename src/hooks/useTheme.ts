@@ -1,36 +1,32 @@
 import { useCallback, useSyncExternalStore } from 'react';
+import { createThemeStore, type Theme, type ThemeStore } from './theme/store';
 
-export type Theme = 'light' | 'dark';
+export type { Theme };
 
-const listeners = new Set<() => void>();
+let store: ThemeStore | undefined;
 
-function subscribe(listener: () => void) {
-  listeners.add(listener);
+function observeClassChanges(listener: () => void): () => void {
   const observer = new MutationObserver(listener);
   observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['class'],
   });
-  return () => {
-    listeners.delete(listener);
-    observer.disconnect();
-  };
+  return () => observer.disconnect();
 }
 
-function getThemeSnapshot(): Theme {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+/** Created on first client use, so importing this module during server render touches no browser API. */
+function themeStore(): ThemeStore {
+  store ??= createThemeStore(
+    document.documentElement,
+    localStorage,
+    observeClassChanges
+  );
+  return store;
 }
 
-function getServerThemeSnapshot(): Theme {
-  return 'light';
-}
-
-function applyTheme(theme: Theme): void {
-  document.documentElement.classList.remove('light', 'dark');
-  document.documentElement.classList.add(theme);
-  localStorage.setItem('theme', theme);
-  listeners.forEach((listener) => listener());
-}
+const subscribe = (listener: () => void) => themeStore().subscribe(listener);
+const getThemeSnapshot = (): Theme => themeStore().getSnapshot();
+const getServerThemeSnapshot = (): Theme => 'light';
 
 export function useTheme() {
   const theme = useSyncExternalStore(
@@ -40,7 +36,7 @@ export function useTheme() {
   );
 
   const toggleTheme = useCallback(() => {
-    applyTheme(theme === 'light' ? 'dark' : 'light');
+    themeStore().apply(theme === 'light' ? 'dark' : 'light');
   }, [theme]);
 
   return { theme, toggleTheme };

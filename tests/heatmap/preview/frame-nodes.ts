@@ -39,13 +39,17 @@ export function createObservers(state: HarnessState) {
       constructor(fn: (records: unknown[]) => void) {
         state.mutation = fn;
       }
-      observe() {}
+      observe() {
+        // The harness calls the callback itself, so there is nothing to observe.
+      }
       disconnect() {
         state.disconnected++;
       }
     },
     ResizeObserver: class {
-      observe() {}
+      observe() {
+        // The harness calls the callback itself, so there is nothing to observe.
+      }
       disconnect() {
         state.disconnected++;
       }

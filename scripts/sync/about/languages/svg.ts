@@ -14,7 +14,11 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 function textOf(children: unknown): string {
   if (!Array.isArray(children)) return '';
   return children
-    .map((child) => (isRecord(child) ? String(child['#text'] ?? '') : ''))
+    .map((child) =>
+      isRecord(child) && typeof child['#text'] === 'string'
+        ? child['#text']
+        : ''
+    )
     .join('');
 }
 

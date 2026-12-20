@@ -1,5 +1,9 @@
 import { Badge } from '../../ui/badge';
-import { technologyLayout, type TechnologyLayout } from './layout';
+import {
+  collapsedLayout,
+  expandedLayout,
+  type TechnologyLayout,
+} from './layout';
 import { ChipRow, ToggleButtons } from './toggles';
 
 interface ProjectTechnologiesProps {
@@ -92,7 +96,9 @@ export function ProjectTechnologies({
   isExpanded,
   onToggle,
 }: Readonly<ProjectTechnologiesProps>) {
-  const layout = technologyLayout(technologies, tags, isExpanded);
+  const layout: TechnologyLayout = isExpanded
+    ? expandedLayout(technologies, tags)
+    : collapsedLayout(technologies, tags);
   return (
     <div className="project-technologies">
       <TechnologyRows

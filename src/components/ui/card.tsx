@@ -25,7 +25,12 @@ interface CardProps
   extends ComponentProps<'div'>, VariantProps<typeof cardVariants> {}
 
 /** shadcn Card with the project's surface, border, and padding scale. */
-export function Card({ className, hover, padding, ...props }: CardProps) {
+export function Card({
+  className,
+  hover,
+  padding,
+  ...props
+}: Readonly<CardProps>) {
   return (
     <div
       data-slot="card"

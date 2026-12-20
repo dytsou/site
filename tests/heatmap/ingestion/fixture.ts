@@ -57,6 +57,11 @@ export function context(req: Request, overrides: Record<string, unknown> = {}) {
   };
 }
 
+function expectedBody(status: number): string {
+  if (status === 204) return '';
+  return status >= 500 ? 'Service unavailable' : 'Invalid request';
+}
+
 export async function assertResponse(
   response: Response,
   status: number
@@ -69,12 +74,6 @@ export async function assertResponse(
   ]) {
     assert.equal(response.headers.get(header), 'no-store');
   }
-  const expected =
-    status === 204
-      ? ''
-      : status >= 500
-        ? 'Service unavailable'
-        : 'Invalid request';
-  assert.equal(await response.text(), expected);
+  assert.equal(await response.text(), expectedBody(status));
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), null);
 }

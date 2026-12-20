@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import process from 'node:process';
 import sharp from 'sharp';
 import {
@@ -10,8 +11,20 @@ import {
 } from './options';
 
 const repoRoot = process.cwd();
-const resolvePath = (filePath: string): string =>
-  path.resolve(repoRoot, filePath);
+const ALLOWED_ROOTS = [repoRoot, tmpdir()];
+
+/** CLI paths may point inside the repository or the OS temp directory, and nowhere else. */
+function resolveAllowed(filePath: string): string {
+  const resolved = path.resolve(repoRoot, filePath);
+  const allowed = ALLOWED_ROOTS.some(
+    (root) => resolved === root || resolved.startsWith(root + path.sep)
+  );
+  if (!allowed)
+    throw new Error(
+      `Path must stay inside the repository or the temp directory: ${filePath}`
+    );
+  return resolved;
+}
 const sizeFileName = (size: number): string => `favicon-${size}x${size}.png`;
 
 async function renderSize(
@@ -36,17 +49,17 @@ export async function generateFavicons({
   outputDir,
   sizes,
 }: Omit<FaviconOptions, 'help'>): Promise<void> {
-  const outputPath = resolvePath(outputDir);
-  const source = await readFile(resolvePath(input));
+  const outputPath = resolveAllowed(outputDir);
+  const source = await readFile(resolveAllowed(input));
   const updatesPrimary =
-    outputPath === resolvePath(DEFAULT_OUTPUT_DIR) &&
+    outputPath === resolveAllowed(DEFAULT_OUTPUT_DIR) &&
     sizes.includes(PRIMARY_SIZE);
 
   await mkdir(outputPath, { recursive: true });
   await Promise.all(sizes.map((size) => renderSize(source, outputPath, size)));
 
   if (updatesPrimary) {
-    const primaryOutput = resolvePath(PRIMARY_OUTPUT);
+    const primaryOutput = resolveAllowed(PRIMARY_OUTPUT);
     await copyFile(
       path.join(outputPath, sizeFileName(PRIMARY_SIZE)),
       primaryOutput

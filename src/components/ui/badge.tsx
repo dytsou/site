@@ -8,7 +8,7 @@ interface BadgeProps
   extends ComponentProps<'span'>, VariantProps<typeof badgeVariants> {}
 
 /** shadcn Badge styled as the project's technology tag. */
-export function Badge({ className, variant, ...props }: BadgeProps) {
+export function Badge({ className, variant, ...props }: Readonly<BadgeProps>) {
   return (
     <span
       data-slot="badge"
