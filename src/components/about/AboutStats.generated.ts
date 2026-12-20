@@ -1,1 +1,1 @@
-export const FALLBACK_PUBLIC_REPOS: number | undefined = 86;
+export const FALLBACK_PUBLIC_REPOS: number | undefined = 88;
