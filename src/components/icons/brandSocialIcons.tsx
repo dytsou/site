@@ -1,6 +1,6 @@
-import { createLucideIcon, type IconNode } from 'lucide-react';
+import { createLucideIcon, type LucideIconNode } from 'lucide-react';
 
-const githubNode: IconNode = [
+const githubNode: LucideIconNode[] = [
   [
     'path',
     {
@@ -11,7 +11,7 @@ const githubNode: IconNode = [
   ['path', { d: 'M9 18c-4.51 2-5-2-7-2', key: '9comsn' }],
 ];
 
-const linkedinNode: IconNode = [
+const linkedinNode: LucideIconNode[] = [
   [
     'path',
     {
