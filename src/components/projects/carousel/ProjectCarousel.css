@@ -213,3 +213,17 @@
     display: none;
   }
 }
+
+/* Placed last so it overrides the base transitions and hover transforms above. */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slides,
+  .carousel-control-button,
+  .carousel-indicator::before {
+    transition: none;
+  }
+
+  .carousel-control-button:hover,
+  .carousel-control-button:active {
+    transform: none;
+  }
+}

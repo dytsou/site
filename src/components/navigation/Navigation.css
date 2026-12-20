@@ -14,18 +14,6 @@
   transform: translateY(-100%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav {
-    transition:
-      background-color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  .nav-headroom-hidden {
-    transform: none;
-  }
-}
-
 .nav-transparent {
   @apply bg-transparent;
 }
@@ -401,4 +389,32 @@
 
 .dark .nav-mobile-link:hover .nav-external-link-icon {
   color: var(--accent);
+}
+
+/* Placed last so it overrides the base transitions, transforms and animations above. */
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .nav-headroom-hidden,
+  .nav-brand:hover .nav-brand-frame {
+    transform: none;
+  }
+
+  .nav-brand-frame,
+  .nav-brand-icon,
+  .nav-desktop-menu .nav-link::after,
+  .nav-theme-icon,
+  .nav-mobile-link-wrapper {
+    transition: none;
+  }
+
+  .nav-theme-icon-light,
+  .nav-theme-icon-dark,
+  .nav-mobile-link-visible {
+    animation: none;
+  }
 }

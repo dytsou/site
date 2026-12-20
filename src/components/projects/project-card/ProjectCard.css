@@ -62,7 +62,7 @@
 .project-description {
   @apply text-[15px] lg:text-base leading-relaxed;
   color: color-mix(in srgb, var(--projects-text-muted) 92%, transparent);
-  transition: all 0.3s ease-in-out;
+  transition: color 0.3s ease-in-out;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;

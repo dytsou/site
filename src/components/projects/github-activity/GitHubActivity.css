@@ -66,7 +66,7 @@
 .repo-card-description {
   @apply text-sm;
   color: var(--projects-text-muted);
-  transition: all 0.3s ease-in-out;
+  transition: color 0.3s ease-in-out;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;
