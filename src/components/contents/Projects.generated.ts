@@ -112,7 +112,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     id: 'dytsou/shorten-url',
     title: 'Shorten URL',
     description: 'A modern, fast URL shortener built with Cloudflare Workers',
-    technologies: ['JavaScript', 'CSS', 'HTML'],
+    technologies: ['TypeScript', 'HTML'],
     tags: ['cloudflare-workers', 'shorten-urls'],
     github_url: 'https://github.com/dytsou/shorten-url',
     featured: false,
@@ -142,7 +142,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     title: 'Dungeon',
     description:
       'A text-based dungeon adventure game where players explore rooms, fight monsters, and manage resources to reach the boss room.',
-    technologies: ['C++', 'Makefile'],
+    technologies: ['C++', 'JavaScript', 'Makefile', 'HTML'],
     tags: ['dungeons-and-dragons', 'text-based', 'game'],
     github_url: 'https://github.com/dytsou/Dungeon',
     featured: false,
