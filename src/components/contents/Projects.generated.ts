@@ -142,7 +142,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     title: 'GitHub README Stats',
     description:
       'Dynamically generated stats for GitHub READMEs with Cloudflare worker',
-    technologies: ['JavaScript', 'TypeScript', 'Shell'],
+    technologies: ['TypeScript', 'Shell'],
     tags: [
       'cloudflare-workers',
       'github-readme-stats',
@@ -177,7 +177,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     title: 'Resume Builder',
     description:
       'A specialized web application that converts LaTeX resume documents to clean, professional HTML and deploys them to Cloudflare Pages.',
-    technologies: ['JavaScript', 'TeX', 'CSS', 'HTML'],
+    technologies: ['JavaScript', 'TeX', 'CSS', 'TypeScript'],
     tags: ['html-converter', 'mathjax', 'node-js', 'resume-builder'],
     github_url: 'https://github.com/dytsou/resume',
     featured: false,
