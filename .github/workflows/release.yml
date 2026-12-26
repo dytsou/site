@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
 
       - name: GitHub Release from package.json
-        uses: dytsou/release/github@28ca99cf5b84a1cca51ef18a5e7561f9466fe17f # v1.3.5 (@v1)
+        uses: dytsou/release/github@4f1ec0341aeec7f438eadc1f3ba1a9d15e111ee3 # v1.3.5 (@v1)
         with:
           from-package-json: "true"
           move-major-tag: "false"
