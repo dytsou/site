@@ -36,7 +36,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     title: 'ProxiMeeting',
     description:
       'A macOS menu bar app that shows your next meeting at a glance.',
-    technologies: ['Swift', 'Shell', 'Makefile'],
+    technologies: ['Swift', 'Shell', 'TypeScript', 'CSS'],
     tags: [
       'calendar',
       'google-meet',
@@ -177,7 +177,7 @@ export const PROJECTS_CONTENTS: Project[] = [
     title: 'Resume Builder',
     description:
       'A specialized web application that converts LaTeX resume documents to clean, professional HTML and deploys them to Cloudflare Pages.',
-    technologies: ['JavaScript', 'TeX', 'CSS', 'TypeScript'],
+    technologies: ['TypeScript', 'TeX', 'CSS', 'HTML'],
     tags: ['html-converter', 'mathjax', 'node-js', 'resume-builder'],
     github_url: 'https://github.com/dytsou/resume',
     featured: false,
